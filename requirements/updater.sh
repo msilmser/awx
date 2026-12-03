@@ -5,7 +5,7 @@ requirements_in="$(readlink -f ./requirements.in)"
 requirements="$(readlink -f ./requirements.txt)"
 requirements_git="$(readlink -f ./requirements_git.txt)"
 requirements_dev="$(readlink -f ./requirements_dev.txt)"
-pip_compile="pip-compile --no-header --quiet -r --allow-unsafe"
+pip_compile="uv pip compile --no-header --quiet --allow-unsafe --no-strip-extras"
 sanitize_git="1"
 
 _cleanup() {
@@ -22,8 +22,7 @@ generate_requirements() {
   # shellcheck disable=SC1090
   source "${venv}/bin/activate"
 
-  # pip version must match the version used in AWX venv (see README.md UPGRADE BLOCKERs)
-  "${venv}/bin/python3" -m pip install -U 'pip==25.3' pip-tools
+  "${venv}/bin/python3" -m pip install -U pip uv
 
   ${pip_compile} ${input_reqs} --output-file requirements.txt
   # consider the git requirements for purposes of resolving deps
