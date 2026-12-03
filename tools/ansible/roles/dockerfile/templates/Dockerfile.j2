@@ -77,7 +77,6 @@ ADD Makefile /tmp/Makefile
 RUN mkdir /tmp/requirements
 ADD requirements/requirements.txt \
     requirements/requirements_tower_uninstall.txt \
-    requirements/requirements_git.txt \
     /tmp/requirements/
 
 RUN --mount=type=ssh cd /tmp && make requirements_awx

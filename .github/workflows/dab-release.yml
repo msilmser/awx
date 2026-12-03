@@ -43,7 +43,7 @@ jobs:
             Automated .github/workflows/dab-release.yml
 
             django-ansible-base upstream released version == ${{ steps.dab-release.outputs.release }}
-            requirements_git.txt django-ansible-base pinned version ==  ${{ steps.dab-pinned.outputs.version }}
+            pyproject.toml django-ansible-base pinned version ==  ${{ steps.dab-pinned.outputs.version }}
 
             ##### ISSUE TYPE
             - Bug, Docs Fix or other nominal change
@@ -54,4 +54,4 @@ jobs:
           commit-message: |
             Update django-ansible-base version to ${{ steps.dab-pinned.outputs.version }}
           add-paths:
-            requirements/requirements_git.txt
+            pyproject.toml

@@ -1,41 +1,31 @@
 #!/bin/bash
 set +x
 
-# CONSTANTS
-export REGEX_LEFT='https://github.com/ansible/django-ansible-base@'
-export REGEX_RIGHT='#egg=django-ansible-base'
-
-# GLOBALS
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-REQ_FILE=$SCRIPT_DIR/requirements_git.txt
+PYPROJECT_FILE=$SCRIPT_DIR/../pyproject.toml
 
-# Pin Function
-DESIRED_VERSION=''
 Pin()
 {
-    export DESIRED_VERSION
-    perl -p -i -e 's/\Q$ENV{REGEX_LEFT}\E(.*?)\Q$ENV{REGEX_RIGHT}\E/$ENV{REGEX_LEFT}$ENV{DESIRED_VERSION}$ENV{REGEX_RIGHT}/g' $REQ_FILE
+    local version="$1"
+    # Replace branch = "..." or tag = "..." with tag = "<version>" on the django-ansible-base line
+    perl -p -i -e 's/(django-ansible-base\s*=\s*\{[^}]*?)(?:branch|tag)\s*=\s*"[^"]*"/${1}tag = "'"$version"'"/' "$PYPROJECT_FILE"
 }
 
-# Current Function
 Current()
 {
-    REQUIREMENTS_LINE=$(grep django-ansible-base $REQ_FILE)
-
-    echo "$REQUIREMENTS_LINE" | perl -nE 'say $1 if /\Q$ENV{REGEX_LEFT}\E(.*?)\Q$ENV{REGEX_RIGHT}\E/'
+    # Extract the branch or tag value from the django-ansible-base source line
+    perl -nE 'say $1 if /django-ansible-base\s*=.*?(?:branch|tag)\s*=\s*"([^"]*)"/' "$PYPROJECT_FILE"
 }
-
 
 Help()
 {
-   # Display Help
    echo ""
    echo "Help:"
    echo ""
-   echo "Interact with django-ansible-base in $REQ_FILE."
+   echo "Interact with django-ansible-base in $PYPROJECT_FILE [tool.uv.sources]."
    echo "By default, output the current django-ansible-base pinned version."
    echo
-   echo "Syntax: scriptTemplate [-s|h|v]"
+   echo "Syntax: $0 [-s|h|v]"
    echo "options:"
    echo "s     Set django-ansible-base version to pin to."
    echo "h     Print this Help."
@@ -48,10 +38,10 @@ if [ $# -eq 0 ]; then
     exit
 fi
 
-
+DESIRED_VERSION=''
 while getopts ":hs:" option; do
    case $option in
-      h) # display Help
+      h)
          Help
          exit
          ;;
@@ -62,7 +52,7 @@ while getopts ":hs:" option; do
          Help
          exit 1
          ;;
-     \?) # Invalid option
+     \?)
          echo "Error: Invalid option"
          echo ""
          Help
@@ -71,7 +61,6 @@ while getopts ":hs:" option; do
 done
 
 if [ -n "$DESIRED_VERSION" ]; then
-    Pin
+    Pin "$DESIRED_VERSION"
     Current
 fi
-

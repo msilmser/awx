@@ -1,27 +1,33 @@
 adal==1.2.7
     # via msrestazure
-aiodns==3.5.0
+aiodns==4.0.4 ; sys_platform != 'android' and sys_platform != 'ios'
     # via aiohttp
 aiofiles==24.1.0
     # via opa-python-client
-aiohappyeyeballs==2.6.1
+aiohappyeyeballs==2.7.1
     # via aiohttp
-aiohttp[speedups]==3.14.3
+aiohttp==3.14.5
     # via
-    #   -r /awx_devel/requirements/requirements.in
     #   aiohttp-retry
+    #   awx
     #   kubernetes
     #   opa-python-client
     #   twilio
 aiohttp-retry==2.9.1
-    # via twilio
+    # via
+    #   kubernetes
+    #   twilio
 aiosignal==1.4.0
     # via aiohttp
-ansi2html==1.9.2
-    # via -r /awx_devel/requirements/requirements.in
-# ansible-runner @ git+https://github.com/ansible/ansible-runner.git@devel  # git requirements installed separately
-    # via -r /awx_devel/requirements/requirements_git.txt
-asgiref==3.11.0
+annotated-doc==0.0.7
+    # via typer
+annotated-types==0.8.0
+    # via pydantic
+ansi2html==1.9.5
+    # via awx
+ansible-runner @ git+https://github.com/ansible/ansible-runner.git@41e5a8535be6b3fb86984e4add2429b99eb929b0
+    # via awx
+asgiref==3.13.0
     # via
     #   channels
     #   channels-redis
@@ -29,87 +35,99 @@ asgiref==3.11.0
     #   django
     #   django-ansible-base
     #   django-cors-headers
-asn1==3.1.0
-    # via -r /awx_devel/requirements/requirements.in
-attrs==25.4.0
+asn1==3.3.0
+    # via awx
+attrs==26.1.0
     # via
     #   aiohttp
     #   jsonschema
     #   referencing
     #   service-identity
     #   twisted
-autobahn==24.4.2
+autobahn==26.11.2
     # via daphne
-autocommand==2.2.2
-    # via jaraco-text
 automat==25.4.16
     # via twisted
-# awx-plugins-core[credentials-github-app] @ git+https://github.com/ansible/awx-plugins.git@devel  # git requirements installed separately
-    # via -r /awx_devel/requirements/requirements_git.txt
-# awx-plugins-interfaces @ git+https://github.com/ansible/awx_plugins.interfaces.git  # git requirements installed separately
+awx-plugins-core @ git+https://github.com/ansible/awx-plugins.git@8c91ccefb98b7c6ea6e985d74f01f5bf506168c9
+    # via awx
+awx-plugins-interfaces @ git+https://github.com/ansible/awx_plugins.interfaces.git@d501c586defae4519a3150d6e0d1cf84df70636e
     # via
-    #   -r /awx_devel/requirements/requirements_git.txt
+    #   awx
     #   awx-plugins-core
-azure-core==1.35.1
+azure-core==1.41.0
     # via
     #   azure-identity
     #   azure-keyvault-certificates
     #   azure-keyvault-keys
     #   azure-keyvault-secrets
     #   msrest
-azure-identity==1.25.1
-    # via -r /awx_devel/requirements/requirements.in
+azure-identity==1.27.1
+    # via awx
 azure-keyvault==4.2.0
-    # via -r /awx_devel/requirements/requirements.in
-azure-keyvault-certificates==4.10.0
+    # via awx
+azure-keyvault-certificates==4.12.0
     # via azure-keyvault
-azure-keyvault-keys==4.11.0
+azure-keyvault-keys==4.12.0
     # via azure-keyvault
-azure-keyvault-secrets==4.10.0
+azure-keyvault-secrets==4.12.0
     # via azure-keyvault
-backports-zstd==1.6.0
-    # via aiohttp
-boto3==1.40.46
-    # via -r /awx_devel/requirements/requirements.in
-botocore==1.40.46
+backports-zstd==1.8.1 ; python_full_version < '3.14'
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   aiohttp
+    #   pyzstd
+boto3==1.44.18
+    # via awx
+botocore==1.44.18
+    # via
+    #   awx
     #   boto3
     #   s3transfer
 brotli==1.2.1
     # via
-    #   -r /awx_devel/requirements/requirements.in
     #   aiohttp
-cachetools==6.2.0
-    # via -r /awx_devel/requirements/requirements.in
-# certifi @ git+https://github.com/ansible/system-certifi.git@devel  # git requirements installed separately
+    #   awx
+brotlicffi==1.2.1.0 ; platform_python_implementation != 'CPython'
+    # via aiohttp
+cachetools==8.0.5
+    # via awx
+cbor2==5.9.0 ; platform_python_implementation == 'PyPy'
+    # via autobahn
+cbor2==6.3.0 ; platform_python_implementation != 'PyPy'
+    # via autobahn
+certifi @ git+https://github.com/ansible/system-certifi.git@5aa52ab91f9d579bfe52b5acf30ca799f1a563d9
     # via
-    #   -r /awx_devel/requirements/requirements_git.txt
+    #   awx
     #   kubernetes
     #   msrest
     #   requests
-cffi==2.0.0
+cffi==2.1.1
     # via
+    #   autobahn
+    #   brotlicffi
     #   cryptography
     #   pycares
     #   pynacl
-channels==4.3.1
+channels==4.3.2
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   channels-redis
 channels-redis==4.3.0
-    # via -r /awx_devel/requirements/requirements.in
-charset-normalizer==3.4.3
+    # via awx
+charset-normalizer==3.5.3
     # via requests
-click==8.1.8
+click==8.3.3
     # via receptorctl
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via
+    #   click
+    #   typer
 constantly==23.10.4
     # via twisted
-cryptography==46.0.3
+cryptography==50.0.2
     # via
-    #   -r /awx_devel/requirements/requirements.in
     #   adal
     #   autobahn
+    #   awx
     #   azure-identity
     #   azure-keyvault-keys
     #   django-ansible-base
@@ -117,17 +135,15 @@ cryptography==46.0.3
     #   pyjwt
     #   pyopenssl
     #   service-identity
-cython==3.1.3
-    # via -r /awx_devel/requirements/requirements.in
-daphne==4.2.2
-    # via -r /awx_devel/requirements/requirements.in
-dispatcherd[pg-notify]==2026.3.25
-    # via -r /awx_devel/requirements/requirements.in
+daphne==4.2.3
+    # via awx
+dispatcherd==2026.11.19
+    # via awx
 distro==1.9.0
-    # via -r /awx_devel/requirements/requirements.in
-django==5.2.17
+    # via awx
+django==5.2.20
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   channels
     #   django-ansible-base
     #   django-cors-headers
@@ -139,45 +155,45 @@ django==5.2.17
     #   django-solo
     #   djangorestframework
     #   drf-spectacular
-# django-ansible-base[feature-flags,jwt-consumer,rbac,resource-registry,rest-filters] @ git+https://github.com/ansible/django-ansible-base@devel  # git requirements installed separately
-    # via -r /awx_devel/requirements/requirements_git.txt
+django-ansible-base @ git+https://github.com/ansible/django-ansible-base@d9bdddbbee469473b25b149d1a8844d573489332
+    # via awx
 django-cors-headers==4.9.0
-    # via -r /awx_devel/requirements/requirements.in
+    # via awx
 django-crum==0.7.9
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   django-ansible-base
 django-extensions==4.1
-    # via -r /awx_devel/requirements/requirements.in
-django-flags==5.1.0
+    # via awx
+django-flags==5.3.0
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   django-ansible-base
-django-guid==3.5.2
-    # via -r /awx_devel/requirements/requirements.in
-django-polymorphic==4.1.0
-    # via -r /awx_devel/requirements/requirements.in
-django-solo==2.4.0
-    # via -r /awx_devel/requirements/requirements.in
+django-guid==3.6.1
+    # via awx
+django-polymorphic==4.11.7
+    # via awx
+django-solo==2.8.0
+    # via awx
 djangorestframework==3.15.2
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   django-ansible-base
     #   drf-spectacular
 djangorestframework-yaml==2.0.0
-    # via -r /awx_devel/requirements/requirements.in
-drf-spectacular==0.29.0
-    # via -r /awx_devel/requirements/requirements.in
-durationpy==0.10
+    # via awx
+drf-spectacular==0.30.0
+    # via awx
+durationpy==0.12
     # via kubernetes
-dynaconf==3.2.12
+dynaconf==3.3.5
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   django-ansible-base
 enum-compat==0.0.3
     # via asn1
-filelock==3.19.1
-    # via -r /awx_devel/requirements/requirements.in
+filelock==4.3.2
+    # via awx
 frozenlist==1.8.0
     # via
     #   aiohttp
@@ -185,38 +201,36 @@ frozenlist==1.8.0
 gitdb==4.0.12
     # via gitpython
 gitpython==3.2.1
-    # via -r /awx_devel/requirements/requirements.in
-googleapis-common-protos==1.70.0
+    # via awx
+googleapis-common-protos==1.76.0
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-grpcio==1.75.1
+grpcio==1.86.0
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   opentelemetry-exporter-otlp-proto-grpc
-hiredis==3.2.1
+hiredis==3.5.0
     # via redis
 hyperlink==21.0.0
     # via
     #   autobahn
     #   twisted
-idna==3.10
+idna==3.20
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   hyperlink
     #   requests
     #   twisted
     #   yarl
-importlib-metadata==8.7.0
-    # via opentelemetry-api
-incremental==24.7.2
+incremental==24.11.0
     # via twisted
 inflection==0.5.1
     # via
     #   django-ansible-base
     #   drf-spectacular
 irc==20.5.0
-    # via -r /awx_devel/requirements/requirements.in
+    # via awx
 isodate==0.7.2
     # via
     #   azure-keyvault-certificates
@@ -224,10 +238,14 @@ isodate==0.7.2
     #   azure-keyvault-secrets
     #   msrest
 jaraco-collections==5.2.1
-    # via irc
-jaraco-context==6.0.1
-    # via jaraco-text
-jaraco-functools==4.3.0
+    # via
+    #   irc
+    #   tempora
+jaraco-context==6.1.2
+    # via
+    #   jaraco-text
+    #   tempora
+jaraco-functools==4.6.0
     # via
     #   irc
     #   jaraco-text
@@ -236,174 +254,188 @@ jaraco-logging==3.4.0
     # via irc
 jaraco-stream==3.0.4
     # via irc
-jaraco-text==4.0.0
+jaraco-text==4.3.0
     # via
     #   irc
     #   jaraco-collections
 jinja2==3.1.6
-    # via -r /awx_devel/requirements/requirements.in
-jmespath==1.0.1
+    # via awx
+jmespath==1.1.0
     # via
     #   boto3
     #   botocore
-jq==1.10.0
-    # via -r /awx_devel/requirements/requirements.in
-json-log-formatter==1.1.1
-    # via -r /awx_devel/requirements/requirements.in
-jsonschema==4.25.1
+jq==1.13.0
+    # via awx
+json-log-formatter==1.2.1
+    # via awx
+jsonschema==4.26.0
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   drf-spectacular
 jsonschema-specifications==2025.9.1
     # via jsonschema
-kubernetes==36.0.2
+kubernetes==37.0.3
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   openshift
 lockfile==0.12.2
     # via python-daemon
-markdown==3.9
-    # via -r /awx_devel/requirements/requirements.in
-markupsafe==3.0.3
+markdown==3.11.4
+    # via awx
+markdown-it-py==4.3.0
+    # via rich
+markupsafe==3.0.4
     # via jinja2
-maturin==1.9.6
-    # via -r /awx_devel/requirements/requirements.in
-more-itertools==10.8.0
+mdurl==0.1.2
+    # via markdown-it-py
+more-itertools==11.2.1
     # via
     #   irc
     #   jaraco-functools
     #   jaraco-stream
     #   jaraco-text
-msal==1.34.0
+msal==1.39.0
     # via
     #   azure-identity
     #   msal-extensions
 msal-extensions==1.3.1
     # via azure-identity
-msgpack==1.1.1
+msgpack==1.2.4
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   autobahn
+    #   awx
     #   channels-redis
 msrest==0.7.1
     # via msrestazure
 msrestazure==0.6.4.post1
-    # via -r /awx_devel/requirements/requirements.in
-multidict==6.7.0
+    # via awx
+multidict==7.2.1
     # via
     #   aiohttp
     #   yarl
-nh3==0.3.7
+nh3==0.3.8
     # via django-ansible-base
-oauthlib==3.3.1
-    # via requests-oauthlib
-opa-python-client==2.0.2
-    # via -r /awx_devel/requirements/requirements.in
-openshift==0.13.2
-    # via -r /awx_devel/requirements/requirements.in
-opentelemetry-api==1.37.0
+oauthlib==4.0.1
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   kubernetes
+    #   requests-oauthlib
+opa-python-client==2.0.2
+    # via awx
+openshift==0.13.2
+    # via awx
+opentelemetry-api==1.45.3
+    # via
+    #   awx
+    #   opentelemetry-exporter-http-transport
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
     #   opentelemetry-instrumentation
     #   opentelemetry-instrumentation-logging
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
-opentelemetry-exporter-otlp==1.37.0
-    # via -r /awx_devel/requirements/requirements.in
-opentelemetry-exporter-otlp-proto-common==1.37.0
+opentelemetry-exporter-http-transport==0.66b3
+    # via opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp==1.45.3
+    # via awx
+opentelemetry-exporter-otlp-common==0.66b3
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-grpc==1.37.0
+opentelemetry-exporter-otlp-proto-common==1.45.3
+    # via
+    #   opentelemetry-exporter-otlp-proto-grpc
+    #   opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-proto-grpc==1.45.3
     # via opentelemetry-exporter-otlp
-opentelemetry-exporter-otlp-proto-http==1.37.0
+opentelemetry-exporter-otlp-proto-http==1.45.3
     # via opentelemetry-exporter-otlp
-opentelemetry-instrumentation==0.58b0
+opentelemetry-instrumentation==0.66b3
     # via opentelemetry-instrumentation-logging
-opentelemetry-instrumentation-logging==0.58b0
-    # via -r /awx_devel/requirements/requirements.in
-opentelemetry-proto==1.37.0
+opentelemetry-instrumentation-logging==0.66b3
+    # via awx
+opentelemetry-proto==1.45.3
     # via
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-sdk==1.37.0
+opentelemetry-sdk==1.45.3
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
+    #   opentelemetry-exporter-otlp-common
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-semantic-conventions==0.58b0
+opentelemetry-semantic-conventions==0.66b3
     # via
     #   opentelemetry-instrumentation
+    #   opentelemetry-instrumentation-logging
     #   opentelemetry-sdk
-packaging==25.0
+packaging==26.4
     # via
     #   ansible-runner
     #   django-guid
+    #   incremental
     #   opentelemetry-instrumentation
-    #   setuptools-scm
-    #   wheel
 pexpect==4.9.0
     # via
-    #   -r /awx_devel/requirements/requirements.in
     #   ansible-runner
-pkgconfig==1.5.5
-    # via -r /awx_devel/requirements/requirements.in
-prometheus-client==0.23.1
-    # via -r /awx_devel/requirements/requirements.in
-propcache==0.4.1
+    #   awx
+prometheus-client==0.26.0
+    # via awx
+propcache==0.5.4
     # via
     #   aiohttp
     #   yarl
-protobuf==6.32.1
+protobuf==7.36.2
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   googleapis-common-protos
     #   opentelemetry-proto
-psutil==7.1.0
-    # via -r /awx_devel/requirements/requirements.in
-psycopg==3.2.10
+psutil==7.2.2
+    # via awx
+psycopg==3.3.9
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   dispatcherd
 ptyprocess==0.7.0
     # via pexpect
-pyasn1==0.6.2
-    # via
-    #   -r /awx_devel/requirements/requirements.in
-    #   pyasn1-modules
-    #   service-identity
-pyasn1-modules==0.4.2
-    # via service-identity
-pycares==4.11.0
+pyasn1==0.6.5
+    # via awx
+pycares==5.2.1 ; sys_platform != 'android' and sys_platform != 'ios'
     # via aiodns
-pycparser==2.23
+pycparser==3.12 ; implementation_name != 'PyPy'
     # via cffi
+pydantic==2.14.4
+    # via
+    #   kubernetes
+    #   typer
+pydantic-core==2.50.5
+    # via pydantic
 pygerduty==0.38.3
-    # via -r /awx_devel/requirements/requirements.in
-pygithub==2.8.1
+    # via awx
+pygithub==2.10.0
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   awx-plugins-core
-pyjwt[crypto]==2.15.1
+pygments==2.21.0
+    # via rich
+pyjwt==2.15.1
     # via
-    #   -r /awx_devel/requirements/requirements.in
     #   adal
+    #   awx
     #   django-ansible-base
     #   msal
     #   pygithub
     #   twilio
-pynacl==1.6.0
+pynacl==1.6.2
     # via pygithub
-pyopenssl==25.3.0
+pyopenssl==26.5.1
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   twisted
-pyparsing==3.3.2
-    # via -r /awx_devel/requirements/requirements.in
+pyparsing==3.3.3
+    # via awx
 python-daemon==3.1.2
-    # via -r /awx_devel/requirements/requirements.in
+    # via awx
 python-dateutil==2.9.0.post0
     # via
     #   adal
@@ -412,46 +444,47 @@ python-dateutil==2.9.0.post0
     #   receptorctl
     #   tempora
 python-dsv-sdk==1.0.4
-    # via -r /awx_devel/requirements/requirements.in
+    # via awx
 python-string-utils==1.0.0
     # via openshift
-python-tss-sdk==2.0.0
-    # via -r /awx_devel/requirements/requirements.in
-pytz==2025.2
+python-tss-sdk==2.0.1
+    # via awx
+pytz==2026.6
     # via irc
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via
-    #   -r /awx_devel/requirements/requirements.in
     #   ansible-runner
+    #   awx
     #   dispatcherd
     #   djangorestframework-yaml
     #   drf-spectacular
     #   kubernetes
     #   receptorctl
-pyzstd==0.18.0
-    # via -r /awx_devel/requirements/requirements.in
-receptorctl==1.6.0
-    # via -r /awx_devel/requirements/requirements.in
-redis[hiredis]==7.0.1
+pyzstd==0.20.1
+    # via awx
+receptorctl==1.6.11
+    # via awx
+redis==8.2.0
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   channels-redis
-referencing==0.36.2
+referencing==0.37.0
     # via
     #   jsonschema
     #   jsonschema-specifications
-regex==2026.9.10
+regex==2026.12.2
     # via django-ansible-base
-requests==2.32.5
+requests==2.34.2
     # via
-    #   -r /awx_devel/requirements/requirements.in
     #   adal
+    #   awx
     #   azure-core
     #   django-ansible-base
     #   kubernetes
     #   msal
     #   msrest
     #   opa-python-client
+    #   opentelemetry-exporter-http-transport
     #   opentelemetry-exporter-otlp-proto-http
     #   pygithub
     #   python-dsv-sdk
@@ -462,50 +495,50 @@ requests-oauthlib==2.0.0
     # via
     #   kubernetes
     #   msrest
-rpds-py==0.27.1
+rich==15.0.0
+    # via typer
+rpds-py==2026.9.1
     # via
     #   jsonschema
     #   referencing
-s3transfer==0.14.0
+s3transfer==0.19.3
     # via boto3
-semantic-version==2.10.0
-    # via setuptools-rust
-service-identity==24.2.0
+service-identity==26.1.0
     # via twisted
-setuptools-rust==1.10.2
-    # via -r /awx_devel/requirements/requirements.in
-setuptools-scm[toml]==9.2.2
-    # via -r /awx_devel/requirements/requirements.in
+shellingham==1.5.4
+    # via typer
 six==1.17.0
     # via
-    #   azure-core
-    #   kubernetes
     #   msrestazure
     #   openshift
     #   pygerduty
     #   python-dateutil
-slack-sdk==3.37.0
-    # via -r /awx_devel/requirements/requirements.in
-smmap==5.0.2
+slack-sdk==3.48.0
+    # via awx
+smmap==5.0.3
     # via gitdb
-sqlparse==0.6.0
+sqlparse==0.6.1
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   django
     #   django-ansible-base
-tempora==5.8.1
+tempora==5.13.0
     # via
     #   irc
     #   jaraco-logging
-twilio==9.8.3
-    # via -r /awx_devel/requirements/requirements.in
-twisted[tls]==25.5.0
+twilio==9.14.0
+    # via awx
+twisted==26.10.0
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   daphne
-txaio==25.9.2
+txaio==26.11.1
     # via autobahn
-typing-extensions==4.15.0
+typer==0.29.3
+    # via typer-slim
+typer-slim==0.24.0
+    # via jaraco-text
+typing-extensions==4.16.0
     # via
     #   aiohttp
     #   aiosignal
@@ -514,52 +547,53 @@ typing-extensions==4.15.0
     #   azure-keyvault-certificates
     #   azure-keyvault-keys
     #   azure-keyvault-secrets
+    #   django-polymorphic
     #   grpcio
+    #   kubernetes
     #   opentelemetry-api
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
     #   psycopg
+    #   pydantic
+    #   pydantic-core
     #   pygithub
     #   pyopenssl
     #   pyzstd
     #   referencing
+    #   tempora
     #   twisted
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via pydantic
+tzdata==2026.6 ; sys_platform == 'win32'
+    # via
+    #   django
+    #   psycopg
+u-msgpack-python==2.9.0 ; platform_python_implementation != 'CPython'
+    # via autobahn
+ujson==6.1.0
+    # via autobahn
 uritemplate==4.2.0
     # via drf-spectacular
-urllib3==2.6.3
+urllib3==2.8.0
     # via
-    #   -r /awx_devel/requirements/requirements.in
+    #   awx
     #   botocore
     #   django-ansible-base
     #   kubernetes
     #   pygithub
     #   requests
-uwsgi==2.0.30
-    # via -r /awx_devel/requirements/requirements.in
+uwsgi==2.0.31
+    # via awx
 uwsgitop==0.12
-    # via -r /awx_devel/requirements/requirements.in
-websocket-client==1.8.0
+    # via awx
+websocket-client==1.9.2
     # via kubernetes
-wheel==0.46.3
-    # via -r /awx_devel/requirements/requirements.in
-wrapt==1.17.3
+wrapt==2.5.2
     # via opentelemetry-instrumentation
-yarl==1.22.0
+yarl==1.25.1
     # via aiohttp
-zipp==3.23.0
-    # via importlib-metadata
-zope-interface==8.0.1
+zope-interface==8.7
     # via twisted
-
-# The following packages are considered to be unsafe in a requirements file:
-pip==25.3
-    # via -r /awx_devel/requirements/requirements.in
-setuptools==80.9.0
-    # via
-    #   -r /awx_devel/requirements/requirements.in
-    #   autobahn
-    #   incremental
-    #   setuptools-rust
-    #   setuptools-scm

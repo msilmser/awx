@@ -1,33 +1,48 @@
 # Dependency Management
 
-The `requirements.txt` file is generated from `requirements.in` and `requirements_git.txt`, using [`uv pip compile`](https://docs.astral.sh/uv/).
+Dependencies are declared in `pyproject.toml` and resolved with [`uv`](https://docs.astral.sh/uv/).
+
+- **Runtime deps:** `[project.dependencies]` in `pyproject.toml`
+- **Dev deps:** `[project.optional-dependencies.dev]` in `pyproject.toml`
+- **Git-sourced deps:** `[tool.uv.sources]` in `pyproject.toml` (overrides PyPI with git repos)
+- **Lockfile:** `uv.lock` (cross-platform, deterministic)
+- **Exported for pip:** `requirements.txt` (generated from `uv.lock` via `uv export`)
 
 ## How To Use
 
-Commands should be run in the awx container from inside the `./requirements` directory of the awx repository.
-
 ### Upgrading or Adding Select Libraries
 
-If you need to add or upgrade one targeted library, then modify `requirements.in`,
-then run the script:
+Modify `pyproject.toml`, then run:
 
 `./updater.sh run`
+
+This runs `uv lock` and exports a pip-compatible `requirements.txt`.
 
 #### Upgrading Unpinned Dependency
 
 If you require a new version of a dependency that does not have a pinned version
-for a fix or feature, pin a minimum version in `requirements.in` and run `./updater.sh run`. For example,
-replace the line `asgi-amqp` with `asgi-amqp>=1.1.4`, and consider leaving a
-note.
+for a fix or feature, pin a minimum version in `pyproject.toml` and run `./updater.sh run`. For example,
+replace `"asgi-amqp"` with `"asgi-amqp>=1.1.4"`, and consider leaving a comment.
 
 Then next time that a general upgrade is performed, the minimum version specifiers
-can be removed, because `*.txt` files are upgraded to latest.
+can be removed, because `uv.lock` is upgraded to latest.
 
 ### Upgrading Dependencies
 
-You can upgrade (`uv pip compile --upgrade`) the dependencies by running
+You can upgrade all dependencies to their latest versions by running:
 
-`./updater.sh upgrade`.
+`./updater.sh upgrade`
+
+### Updating Dev Requirements
+
+`./updater.sh dev`
+
+## Git-Sourced Dependencies
+
+Some dependencies are installed from git repos instead of PyPI. These are declared
+in `[tool.uv.sources]` in `pyproject.toml`. The resolver fetches them from git and
+pins them to commit SHAs in `uv.lock`. The exported `requirements.txt` includes
+them as `pkg @ git+https://...@SHA` lines, which pip can install directly.
 
 ## Licenses and Source Files
 
@@ -46,14 +61,14 @@ Make sure to delete the old tarball if it is an upgrade.
 
 ## UPGRADE BLOCKERs
 
-Anything pinned in `*.in` files involves additional manual work in
+Anything pinned in `pyproject.toml` involves additional manual work in
 order to upgrade. Some information related to that work is outlined here.
 
 ### pip, setuptools and setuptools_scm, wheel, cython
 
-If modifying these libraries make sure testing with the offline build is performed to confirm 
-they are functionally working. Versions need to match the versions used in the pip bootstrapping
- step in the top-level Makefile.
+These are build/bootstrap dependencies managed via `VENV_BOOTSTRAP` in the Makefile
+and `[build-system.requires]` in `pyproject.toml`. If modifying these, make sure
+testing with the offline build is performed to confirm they are functionally working.
 
 Verify ansible-runner's build dependency doesn't conflict with the changes made.
 
