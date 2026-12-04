@@ -175,7 +175,7 @@ django-polymorphic==4.11.7
     # via awx
 django-solo==2.8.0
     # via awx
-djangorestframework==3.15.2
+djangorestframework==3.18.2
     # via
     #   awx
     #   django-ansible-base
