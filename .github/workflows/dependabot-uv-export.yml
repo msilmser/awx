@@ -1,0 +1,36 @@
+---
+name: Regenerate requirements.txt for Dependabot PRs
+on:
+  pull_request:
+    paths:
+      - "uv.lock"
+
+permissions:
+  contents: write
+
+jobs:
+  uv-export:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          show-progress: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Export requirements.txt from uv.lock
+        run: |
+          uv export --no-hashes --no-header --frozen --no-dev --no-emit-project \
+            --output-file requirements/requirements.txt
+
+      - name: Commit updated requirements.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add requirements/requirements.txt
+          git diff --cached --quiet || git commit -m "chore: regenerate requirements.txt from uv.lock"
+          git push
