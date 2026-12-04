@@ -185,7 +185,7 @@ virtualenv_awx:
 			mkdir $(VENV_BASE); \
 		fi; \
 		if [ ! -d "$(VENV_BASE)/awx" ]; then \
-			uv venv $(VENV_BASE)/awx; \
+			uv venv --python $(PYTHON) $(VENV_BASE)/awx; \
 			$(UV_PIP) install --python $(VENV_BASE)/awx/bin/python $(PIP_OPTIONS) $(VENV_BOOTSTRAP); \
 		fi; \
 	fi
