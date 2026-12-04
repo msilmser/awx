@@ -64,7 +64,7 @@ RUN ssh-keyscan github.com > ~/.ssh/known_hosts
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
-RUN uv pip install --system -vv build
+RUN uv pip install --system --python python3.12 -vv build
 
 {% if image_architecture == 'ppc64le'  %}
     RUN dnf -y update && dnf install -y wget && \
@@ -155,7 +155,7 @@ RUN dnf -y update && dnf install -y 'dnf-command(config-manager)' && \
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
-RUN uv pip install --system -vv virtualenv supervisor dumb-init build
+RUN uv pip install --system --python python3.12 -vv virtualenv supervisor dumb-init build
 
 RUN rm -rf /root/.cache && rm -rf /tmp/*
 
@@ -186,8 +186,8 @@ RUN dnf module -y enable nodejs:18 && dnf module -y install nodejs:18/common && 
     diffutils \
     unzip
 
-RUN uv pip install --system -vv git+https://github.com/coderanger/supervisor-stdout.git@973ba19967cdaf46d9c1634d1675fc65b9574f6e
-RUN uv pip install --system -vv 'ruff~=0.16.0' setuptools-scm build
+RUN uv pip install --system --python python3.12 -vv git+https://github.com/coderanger/supervisor-stdout.git@973ba19967cdaf46d9c1634d1675fc65b9574f6e
+RUN uv pip install --system --python python3.12 -vv 'ruff~=0.16.0' setuptools-scm build
 
 # This package randomly fails to download.
 # It is nice to have in the dev env, but not necessary.
