@@ -1,12 +1,14 @@
 # Dependency Management
 
-Dependencies are declared in `pyproject.toml` and resolved with [`uv`](https://docs.astral.sh/uv/).
+Dependencies are declared in `pyproject.toml` and managed with [`uv`](https://docs.astral.sh/uv/)
+for both resolution and installation.
 
 - **Runtime deps:** `[project.dependencies]` in `pyproject.toml`
 - **Dev deps:** `[project.optional-dependencies.dev]` in `pyproject.toml`
 - **Git-sourced deps:** `[tool.uv.sources]` in `pyproject.toml` (overrides PyPI with git repos)
 - **Lockfile:** `uv.lock` (cross-platform, deterministic)
 - **Exported for pip:** `requirements.txt` (generated from `uv.lock` via `uv export`)
+- **Installation:** `uv pip install` (used by the Makefile and Dockerfile)
 
 ## How To Use
 

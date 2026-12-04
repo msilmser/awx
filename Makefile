@@ -80,7 +80,8 @@ RECEPTOR_IMAGE ?= quay.io/ansible/receptor:devel
 SRC_ONLY_PKGS ?= cffi,pycparser,psycopg,twilio
 # These should be upgraded in the AWX and Ansible venv before attempting
 # to install the actual requirements
-VENV_BOOTSTRAP ?= pip==25.3 setuptools==80.9.0 setuptools_scm[toml]==9.2.2 wheel==0.46.3 cython==3.1.3
+VENV_BOOTSTRAP ?= setuptools==80.9.0 setuptools_scm[toml]==9.2.2 wheel==0.46.3 cython==3.1.3
+UV_PIP ?= uv pip
 
 NAME ?= awx
 
@@ -184,8 +185,8 @@ virtualenv_awx:
 			mkdir $(VENV_BASE); \
 		fi; \
 		if [ ! -d "$(VENV_BASE)/awx" ]; then \
-			$(PYTHON) -m venv $(VENV_BASE)/awx; \
-			$(VENV_BASE)/awx/bin/pip install $(PIP_OPTIONS) $(VENV_BOOTSTRAP); \
+			uv venv $(VENV_BASE)/awx; \
+			$(UV_PIP) install --python $(VENV_BASE)/awx/bin/python $(PIP_OPTIONS) $(VENV_BOOTSTRAP); \
 		fi; \
 	fi
 
@@ -193,14 +194,15 @@ virtualenv_awx:
 # this does not use system site packages intentionally
 requirements_awx: virtualenv_awx
 	if [[ "$(PIP_OPTIONS)" == *"--no-index"* ]]; then \
-	    cat requirements/requirements.txt requirements/requirements_local.txt | $(VENV_BASE)/awx/bin/pip install $(PIP_OPTIONS) -r /dev/stdin ; \
+	    cat requirements/requirements.txt requirements/requirements_local.txt | \
+	        $(UV_PIP) install --python $(VENV_BASE)/awx/bin/python $(PIP_OPTIONS) -r /dev/stdin ; \
 	else \
-	    $(VENV_BASE)/awx/bin/pip install $(PIP_OPTIONS) --no-binary $(SRC_ONLY_PKGS) -r requirements/requirements.txt ; \
+	    $(UV_PIP) install --python $(VENV_BASE)/awx/bin/python $(PIP_OPTIONS) --no-binary $(SRC_ONLY_PKGS) -r requirements/requirements.txt ; \
 	fi
-	$(VENV_BASE)/awx/bin/pip uninstall --yes -r requirements/requirements_tower_uninstall.txt
+	$(UV_PIP) uninstall --python $(VENV_BASE)/awx/bin/python -r requirements/requirements_tower_uninstall.txt
 
 requirements_awx_dev:
-	$(VENV_BASE)/awx/bin/pip install -r requirements/requirements_dev.txt
+	$(UV_PIP) install --python $(VENV_BASE)/awx/bin/python -r requirements/requirements_dev.txt
 
 requirements: requirements_awx
 
