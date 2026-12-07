@@ -1,0 +1,62 @@
+name: Sync devel from ansible/awx
+
+on:
+  schedule:
+    - cron: '17 9 * * *'   # daily, 09:17 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Reset devel to ansible/awx devel even if the fork has diverged (drops fork-only commits on devel)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository != 'ansible/awx'
+    runs-on: ubuntu-latest
+    env:
+      UPSTREAM: https://github.com/ansible/awx.git
+      BRANCH: devel
+      # A token with Contents + Workflows write on this fork. GITHUB_TOKEN cannot push
+      # upstream commits that touch .github/workflows, so without it those syncs fail.
+      TOKEN: ${{ secrets.FORK_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Fetch upstream and fork
+        run: |
+          git init -q sync && cd sync
+          git remote add upstream "$UPSTREAM"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --filter=blob:none upstream "$BRANCH"
+          git fetch -q --filter=blob:none origin "$BRANCH" || true
+
+      - name: Push to fork
+        working-directory: sync
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          up=$(git rev-parse "upstream/$BRANCH")
+          mine=$(git rev-parse -q --verify "origin/$BRANCH" || echo none)
+          echo "upstream $BRANCH: $up"
+          echo "fork     $BRANCH: $mine"
+          if [ "$up" = "$mine" ]; then
+            echo "Already in sync."
+          elif [ "$mine" = none ] || git merge-base --is-ancestor "$mine" "$up"; then
+            git push origin "$up:refs/heads/$BRANCH"
+            echo "Fast-forwarded $BRANCH to $up."
+          elif [ "$FORCE" = "true" ]; then
+            git push --force origin "$up:refs/heads/$BRANCH"
+            echo "Reset $BRANCH to $up (forced)."
+          else
+            echo "::error::Fork $BRANCH has commits that are not in ansible/awx $BRANCH. Not overwriting them."
+            echo "Fork-only commits:"
+            git log --oneline "$up..$mine"
+            echo "Move them to another branch, then re-run this workflow with force=true."
+            exit 1
+          fi
