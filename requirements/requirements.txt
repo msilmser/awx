@@ -318,7 +318,7 @@ opentelemetry-api==1.37.0
     #   opentelemetry-semantic-conventions
 opentelemetry-exporter-otlp==1.37.0
     # via awx-requirements
-opentelemetry-exporter-otlp-proto-common==1.37.0
+opentelemetry-exporter-otlp-proto-common==1.45.3
     # via
     #   opentelemetry-exporter-otlp-proto-grpc
     #   opentelemetry-exporter-otlp-proto-http
